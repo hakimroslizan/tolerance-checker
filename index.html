@@ -2,22 +2,88 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Tolerance IG" />
+  <meta name="apple-mobile-web-app-title" content="Tolerance" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <title>Semakan Tolerance Material (IG-01-001 Rev S)</title>
+  <title>Tolerance Checker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f1f5f9;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #e0ecff 0, #f8fafc 42rem, #f1f5f9 100%);
       -webkit-tap-highlight-color: transparent;
     }
+
+    .app-main {
+      display: grid;
+      gap: 1rem;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .app-main > section {
+      min-width: 0;
+      box-shadow: 0 8px 24px rgb(15 23 42 / 5%);
+    }
+
+    .dimension-grid,
+    .actual-grid,
+    .pair-grid {
+      min-width: 0;
+    }
+
+    input,
+    select {
+      min-height: 46px;
+      font-size: 16px !important;
+    }
+
+    button {
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 3px solid #60a5fa;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 420px) {
+      .dimension-grid,
+      .actual-grid,
+      .pair-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+    }
+
+    @media (min-width: 900px) {
+      .app-main {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: start;
+        gap: 1.25rem;
+      }
+
+      .app-main > section:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+
+      .app-main > section {
+        padding: 1.5rem;
+      }
+    }
+
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -27,24 +93,8 @@
 </head>
 <body class="pb-12 text-slate-800">
 
-  <!-- Header -->
-  <header class="bg-blue-900 text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between">
-      <div>
-        <h1 class="text-base font-bold leading-tight">Semakan Tolerance Material</h1>
-        <p class="text-[11px] text-blue-200">LASER IND. SDN. BHD. • IG-01-001 (Rev S)</p>
-      </div>
-      <button onclick="toggleModal(true)" class="bg-blue-700 hover:bg-blue-600 active:scale-95 transition text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-500 flex items-center gap-1.5 shadow-sm">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-        </svg>
-        Pasang App
-      </button>
-    </div>
-  </header>
-
   <!-- Main Container -->
-  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+  <main class="app-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7">
 
     <!-- Section 1: Input Form -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3.5">
@@ -78,7 +128,7 @@
       </div>
 
       <!-- Dimensions Grid -->
-      <div class="grid grid-cols-3 gap-2.5">
+      <div class="dimension-grid grid grid-cols-3 gap-2.5">
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Thickness <span class="text-blue-700 font-bold">(t)</span></label>
           <div class="relative">
@@ -126,8 +176,8 @@
 
       <!-- Cut Size / Shear Coil -->
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-        <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Cut Size, Shear, Coil (Laser Control Spec)</p>
-        <div class="grid grid-cols-2 gap-2.5">
+        <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Toleransi Potongan, Shear &amp; Coil</p>
+        <div class="pair-grid grid grid-cols-2 gap-2.5">
           <div class="bg-white p-2.5 rounded-lg border border-slate-200">
             <span class="text-[11px] text-slate-500 block">Width (W)</span>
             <span id="cutWVal" class="text-sm font-bold text-slate-900">W ± 0.2</span>
@@ -141,26 +191,32 @@
         </div>
       </div>
 
-      <!-- 4'x8' Sheet & Fabrication -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-          <p id="sheetStdLabel" class="text-[10px] font-bold uppercase text-slate-500 mb-1">4'x8' Sheet (ASTM)</p>
-          <p class="text-xs font-semibold text-slate-700">W: <span id="sheetWVal" class="font-bold text-slate-900">W +6/-0</span></p>
-          <p class="text-xs font-semibold text-slate-700 mt-0.5">L: <span id="sheetLVal" class="font-bold text-slate-900">L +20/-0</span></p>
-        </div>
+      <!-- Reference specs are tucked away to keep the main decision clear. -->
+      <details class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <summary class="list-none cursor-pointer flex items-center justify-between gap-3 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <span>Sheet &amp; Fabrication Specifications</span>
+          <span class="text-xs font-medium text-blue-700">Lihat butiran <span aria-hidden="true">⌄</span></span>
+        </summary>
+        <div class="pair-grid grid grid-cols-2 gap-2.5 p-3 pt-0">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p id="sheetStdLabel" class="text-[10px] font-bold uppercase text-slate-500 mb-1">4'x8' Sheet (ASTM)</p>
+            <p class="text-xs font-semibold text-slate-700">W: <span id="sheetWVal" class="font-bold text-slate-900">W +6/-0</span></p>
+            <p class="text-xs font-semibold text-slate-700 mt-0.5">L: <span id="sheetLVal" class="font-bold text-slate-900">L +20/-0</span></p>
+          </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-          <p class="text-[10px] font-bold uppercase text-slate-500 mb-1">Fabrication Spec (Sec G)</p>
-          <p class="text-[11px] text-slate-700"><span class="font-semibold">4'x8':</span> W+30/-0, L+30/-0</p>
-          <p class="text-[11px] text-slate-700 mt-0.5"><span class="font-semibold">Block:</span> t/W/L +1/-0</p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="text-[10px] font-bold uppercase text-slate-500 mb-1">Fabrication Spec (Sec G)</p>
+            <p class="text-[11px] text-slate-700"><span class="font-semibold">4'x8':</span> W+30/-0, L+30/-0</p>
+            <p class="text-[11px] text-slate-700 mt-0.5"><span class="font-semibold">Block:</span> t/W/L +1/-0</p>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- Section 3: Quick Pass/Fail Checker -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
       <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 border-b border-slate-100 pb-2">3. Semakan Bacaan Sebenar (Lulus / Gagal)</h2>
-      <div class="grid grid-cols-3 gap-2">
+      <div class="actual-grid grid grid-cols-3 gap-2">
         <div>
           <label class="block text-[11px] font-medium text-slate-500 mb-1">Bacaan t (mm)</label>
           <input type="number" id="actualT" step="0.001" oninput="checkActual()" placeholder="cth: 0.52" class="w-full bg-slate-50 border border-slate-300 text-xs font-bold rounded-lg p-2" />
@@ -180,40 +236,6 @@
     </section>
 
   </main>
-
-  <!-- Install App Modal -->
-  <div id="installModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-bold text-slate-900">Pasang ke Skrin Utama Telefon</h3>
-        <button onclick="toggleModal(false)" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
-      </div>
-      
-      <div class="space-y-3 text-xs text-slate-600">
-        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
-          <p class="font-bold text-blue-900 mb-1">📱 Pengguna iPhone (Safari):</p>
-          <ol class="list-decimal list-inside space-y-1">
-            <li>Buka pautan GitHub Pages aplikasi ini di pelayar <strong>Safari</strong>.</li>
-            <li>Tekan ikon <strong>Share</strong> (kotak dengan anak panah ke atas) di bahagian bawah.</li>
-            <li>Skrol ke bawah dan pilih <strong>"Add to Home Screen"</strong>.</li>
-            <li>Tekan <strong>Add</strong> di penjuru kanan atas.</li>
-          </ol>
-        </div>
-
-        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
-          <p class="font-bold text-emerald-900 mb-1">🤖 Pengguna Android (Chrome):</p>
-          <ol class="list-decimal list-inside space-y-1">
-            <li>Buka pautan GitHub Pages aplikasi ini di pelayar <strong>Chrome</strong>.</li>
-            <li>Tekan menu <strong>3 titik (⋮)</strong> di penjuru kanan atas.</li>
-            <li>Pilih <strong>"Install app"</strong> atau <strong>"Add to Home screen"</strong>.</li>
-            <li>Aplikasi akan muncul terus bersama ikon aplikasi lain dan boleh guna <strong>offline</strong>!</li>
-          </ol>
-        </div>
-      </div>
-
-      <button onclick="toggleModal(false)" class="w-full bg-blue-900 text-white font-semibold text-sm py-2.5 rounded-xl">Faham</button>
-    </div>
-  </div>
 
   <script>
     // Register Service Worker for Offline Support
@@ -579,12 +601,6 @@
         resEl.innerText = "✕ GAGAL";
         resEl.className = "mt-1 text-[11px] font-bold text-center rounded py-0.5 bg-rose-100 text-rose-800";
       }
-    }
-
-    function toggleModal(show) {
-      const modal = document.getElementById("installModal");
-      if (show) modal.classList.remove("hidden");
-      else modal.classList.add("hidden");
     }
 
     calculate();
