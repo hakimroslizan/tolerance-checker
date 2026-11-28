@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tolerance IG" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <title>Semakan Tolerance Material (IG-01-001 Rev S)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="pb-12 text-slate-800">
+
+  <!-- Header -->
+  <header class="bg-blue-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div>
+        <h1 class="text-base font-bold leading-tight">Semakan Tolerance Material</h1>
+        <p class="text-[11px] text-blue-200">LASER IND. SDN. BHD. • IG-01-001 (Rev S)</p>
+      </div>
+      <button onclick="toggleModal(true)" class="bg-blue-700 hover:bg-blue-600 active:scale-95 transition text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-500 flex items-center gap-1.5 shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        Pasang App
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+
+    <!-- Section 1: Input Form -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-blue-900">1. Maklumat Material</h2>
+        <span id="stdBadge" class="text-[11px] font-semibold bg-blue-50 text-blue-800 px-2.5 py-0.5 rounded-full border border-blue-200">JIS G3313</span>
+      </div>
+
+      <!-- Category Select -->
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Material</label>
+        <select id="category" onchange="calculate()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 block p-2.5">
+          <optgroup label="D) Ferrous Material">
+            <option value="EG" selected>EG / SECC (JIS G3313)</option>
+            <option value="GI">GI / SGCC (JIS G3302)</option>
+            <option value="CR">CR / SPCC (JIS G3141)</option>
+            <option value="HR">HR / SPHC (JIS G3193)</option>
+            <option value="GA">GA (JIS G 3302)</option>
+            <option value="SPTE">SPTE (JIS G 3303)</option>
+          </optgroup>
+          <optgroup label="E) Stainless Steel Material">
+            <option value="SUS">SUS304 / 316 / 430 / 410 / 420J2 (JIS G 4305)</option>
+          </optgroup>
+          <optgroup label="F) Non-Ferrous Material">
+            <option value="AL">AL - Aluminium (JIS H4000)</option>
+            <option value="BRASS">BRASS (JIS H3100)</option>
+            <option value="BRONZE">BRONZE (JIS H3100)</option>
+            <option value="COPPER">COPPER (JIS H3100)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- Dimensions Grid -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Thickness <span class="text-blue-700 font-bold">(t)</span></label>
+          <div class="relative">
+            <input type="number" id="thickness" step="0.01" value="0.50" oninput="calculate()" placeholder="0.50" class="w-full bg-amber-50/70 border border-amber-300 text-slate-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-blue-600 p-2.5 pr-8" />
+            <span class="absolute right-2.5 top-2.5 text-xs text-slate-400 font-medium">mm</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Width <span class="text-blue-700 font-bold">(W)</span></label>
+          <div class="relative">
+            <input type="number" id="width" step="1" value="800" oninput="calculate()" placeholder="800" class="w-full bg-amber-50/70 border border-amber-300 text-slate-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-blue-600 p-2.5 pr-8" />
+            <span class="absolute right-2.5 top-2.5 text-xs text-slate-400 font-medium">mm</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Length <span class="text-blue-700 font-bold">(L)</span></label>
+          <div class="relative">
+            <input type="number" id="length" step="1" value="1200" oninput="calculate()" placeholder="1200" class="w-full bg-amber-50/70 border border-amber-300 text-slate-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-blue-600 p-2.5 pr-8" />
+            <span class="absolute right-2.5 top-2.5 text-xs text-slate-400 font-medium">mm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Tolerance Results -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-800">2. Keputusan Tolerance</h2>
+        <span id="statusText" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">DALAM SPEK</span>
+      </div>
+
+      <!-- Primary Highlight: Thickness Tolerance -->
+      <div id="thickCard" class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-emerald-900">Thickness Tolerance (t)</p>
+          <p id="thickRangeText" class="text-xs text-emerald-700 mt-0.5">Had diterima: 0.45 – 0.55 mm</p>
+        </div>
+        <div class="text-right">
+          <span id="thickTolVal" class="text-xl font-extrabold text-emerald-900">±0.05</span>
+          <span class="block text-[10px] text-emerald-700 font-medium">mm</span>
+        </div>
+      </div>
+
+      <!-- Cut Size / Shear Coil -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Cut Size, Shear, Coil (Laser Control Spec)</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">Width (W)</span>
+            <span id="cutWVal" class="text-sm font-bold text-slate-900">W ± 0.2</span>
+            <span id="cutWRange" class="text-[11px] text-blue-700 font-medium block mt-0.5">799.8 – 800.2 mm</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">Length (L)</span>
+            <span id="cutLVal" class="text-sm font-bold text-slate-900">L ± 0.2</span>
+            <span id="cutLRange" class="text-[11px] text-blue-700 font-medium block mt-0.5">1199.8 – 1200.2 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4'x8' Sheet & Fabrication -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <p id="sheetStdLabel" class="text-[10px] font-bold uppercase text-slate-500 mb-1">4'x8' Sheet (ASTM)</p>
+          <p class="text-xs font-semibold text-slate-700">W: <span id="sheetWVal" class="font-bold text-slate-900">W +6/-0</span></p>
+          <p class="text-xs font-semibold text-slate-700 mt-0.5">L: <span id="sheetLVal" class="font-bold text-slate-900">L +20/-0</span></p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <p class="text-[10px] font-bold uppercase text-slate-500 mb-1">Fabrication Spec (Sec G)</p>
+          <p class="text-[11px] text-slate-700"><span class="font-semibold">4'x8':</span> W+30/-0, L+30/-0</p>
+          <p class="text-[11px] text-slate-700 mt-0.5"><span class="font-semibold">Block:</span> t/W/L +1/-0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Quick Pass/Fail Checker -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 border-b border-slate-100 pb-2">3. Semakan Bacaan Sebenar (Lulus / Gagal)</h2>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="block text-[11px] font-medium text-slate-500 mb-1">Bacaan t (mm)</label>
+          <input type="number" id="actualT" step="0.001" oninput="checkActual()" placeholder="cth: 0.52" class="w-full bg-slate-50 border border-slate-300 text-xs font-bold rounded-lg p-2" />
+          <div id="resT" class="mt-1 text-[11px] font-bold text-center rounded py-0.5"></div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-500 mb-1">Bacaan W (mm)</label>
+          <input type="number" id="actualW" step="0.01" oninput="checkActual()" placeholder="cth: 800.1" class="w-full bg-slate-50 border border-slate-300 text-xs font-bold rounded-lg p-2" />
+          <div id="resW" class="mt-1 text-[11px] font-bold text-center rounded py-0.5"></div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-500 mb-1">Bacaan L (mm)</label>
+          <input type="number" id="actualL" step="0.01" oninput="checkActual()" placeholder="cth: 1200.0" class="w-full bg-slate-50 border border-slate-300 text-xs font-bold rounded-lg p-2" />
+          <div id="resL" class="mt-1 text-[11px] font-bold text-center rounded py-0.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Install App Modal -->
+  <div id="installModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-bold text-slate-900">Pasang ke Skrin Utama Telefon</h3>
+        <button onclick="toggleModal(false)" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+      </div>
+      
+      <div class="space-y-3 text-xs text-slate-600">
+        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
+          <p class="font-bold text-blue-900 mb-1">📱 Pengguna iPhone (Safari):</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Buka pautan GitHub Pages aplikasi ini di pelayar <strong>Safari</strong>.</li>
+            <li>Tekan ikon <strong>Share</strong> (kotak dengan anak panah ke atas) di bahagian bawah.</li>
+            <li>Skrol ke bawah dan pilih <strong>"Add to Home Screen"</strong>.</li>
+            <li>Tekan <strong>Add</strong> di penjuru kanan atas.</li>
+          </ol>
+        </div>
+
+        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+          <p class="font-bold text-emerald-900 mb-1">🤖 Pengguna Android (Chrome):</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Buka pautan GitHub Pages aplikasi ini di pelayar <strong>Chrome</strong>.</li>
+            <li>Tekan menu <strong>3 titik (⋮)</strong> di penjuru kanan atas.</li>
+            <li>Pilih <strong>"Install app"</strong> atau <strong>"Add to Home screen"</strong>.</li>
+            <li>Aplikasi akan muncul terus bersama ikon aplikasi lain dan boleh guna <strong>offline</strong>!</li>
+          </ol>
+        </div>
+      </div>
+
+      <button onclick="toggleModal(false)" class="w-full bg-blue-900 text-white font-semibold text-sm py-2.5 rounded-xl">Faham</button>
+    </div>
+  </div>
+
+  <script>
+    // Register Service Worker for Offline Support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const DB = {
+      EG: {
+        std: "JIS G3313",
+        sheetStd: "4'x8' Sheet (ASTM A568)",
+        sheetW: "W +6/-0",
+        sheetL: "L +20/-0",
+        wBins: [630, 1000, 1250, 1600, Infinity],
+        rows: [
+          { minT: 0.40, maxT: 0.59, tols: [0.05, 0.05, 0.05, 0.06, null] },
+          { minT: 0.60, maxT: 0.79, tols: [0.06, 0.06, 0.06, 0.06, 0.07] },
+          { minT: 0.80, maxT: 0.99, tols: [0.06, 0.06, 0.07, 0.08, 0.09] },
+          { minT: 1.00, maxT: 1.24, tols: [0.07, 0.07, 0.08, 0.09, 0.11] },
+          { minT: 1.25, maxT: 1.59, tols: [0.08, 0.09, 0.10, 0.11, 0.13] },
+          { minT: 1.60, maxT: 1.99, tols: [0.10, 0.11, 0.12, 0.13, 0.15] },
+          { minT: 2.00, maxT: 2.49, tols: [0.12, 0.13, 0.14, 0.15, 0.17] },
+          { minT: 2.50, maxT: 3.14, tols: [0.14, 0.15, 0.16, 0.17, 0.20] },
+          { minT: 3.15, maxT: 3.20, tols: [0.16, 0.17, 0.19, 0.20, null] }
+        ]
+      },
+      GI: {
+        std: "JIS G3302",
+        sheetStd: "4'x8' Sheet (ASTM A568)",
+        sheetW: "W +6/-0",
+        sheetL: "L +20/-0",
+        wBins: [630, 1000, 1250, 1600, Infinity],
+        rows: [
+          { minT: 0.001, maxT: 0.249, tols: [0.04, 0.04, 0.04, null, null] },
+          { minT: 0.25, maxT: 0.39, tols: [0.05, 0.05, 0.05, 0.06, null] },
+          { minT: 0.40, maxT: 0.59, tols: [0.06, 0.06, 0.07, 0.07, 0.08] },
+          { minT: 0.60, maxT: 0.79, tols: [0.07, 0.07, 0.07, 0.07, 0.08] },
+          { minT: 0.80, maxT: 0.99, tols: [0.07, 0.07, 0.08, 0.09, 0.10] },
+          { minT: 1.00, maxT: 1.24, tols: [0.08, 0.08, 0.09, 0.10, 0.12] },
+          { minT: 1.25, maxT: 1.59, tols: [0.09, 0.10, 0.11, 0.12, 0.14] },
+          { minT: 1.60, maxT: 1.99, tols: [0.11, 0.12, 0.13, 0.14, 0.16] },
+          { minT: 2.00, maxT: 2.49, tols: [0.13, 0.14, 0.15, 0.16, 0.18] },
+          { minT: 2.50, maxT: 3.14, tols: [0.15, 0.16, 0.17, 0.18, 0.21] },
+          { minT: 3.15, maxT: 3.20, tols: [0.17, 0.18, 0.20, 0.21, null] }
+        ]
+      },
+      CR: {
+        std: "JIS G3141",
+        sheetStd: "4'x8' Sheet (ASTM A568)",
+        sheetW: "W +6/-0",
+        sheetL: "L +20/-0",
+        wBins: [600, 1000, 1250, 1600, Infinity],
+        rows: [
+          { minT: 0.001, maxT: 0.249, tols: [0.03, 0.03, 0.03, null, null] },
+          { minT: 0.25, maxT: 0.39, tols: [0.04, 0.04, 0.04, null, null] },
+          { minT: 0.40, maxT: 0.59, tols: [0.05, 0.05, 0.05, 0.06, null] },
+          { minT: 0.60, maxT: 0.79, tols: [0.06, 0.06, 0.06, 0.06, 0.07] },
+          { minT: 0.80, maxT: 0.99, tols: [0.06, 0.06, 0.07, 0.08, 0.09] },
+          { minT: 1.00, maxT: 1.24, tols: [0.07, 0.07, 0.08, 0.09, 0.11] },
+          { minT: 1.25, maxT: 1.59, tols: [0.08, 0.09, 0.10, 0.11, 0.13] },
+          { minT: 1.60, maxT: 1.99, tols: [0.10, 0.11, 0.12, 0.13, 0.15] },
+          { minT: 2.00, maxT: 2.49, tols: [0.12, 0.13, 0.14, 0.15, 0.17] },
+          { minT: 2.50, maxT: 3.14, tols: [0.14, 0.15, 0.16, 0.17, 0.20] },
+          { minT: 3.15, maxT: 999, tols: [0.16, 0.17, 0.19, 0.20, null] }
+        ]
+      },
+      HR: {
+        std: "JIS G3193",
+        sheetStd: "4'x8' Sheet (ASTM A568)",
+        sheetW: "W +6/-0",
+        sheetL: "L +20/-0",
+        wBins: [1200, 1500, 1800, 2300.001],
+        rows: [
+          { minT: 0.001, maxT: 1.599, tols: [0.14, 0.15, 0.16, null] },
+          { minT: 1.60, maxT: 1.99, tols: [0.16, 0.17, 0.18, 0.21] },
+          { minT: 2.00, maxT: 2.49, tols: [0.17, 0.19, 0.21, 0.25] },
+          { minT: 2.50, maxT: 3.14, tols: [0.19, 0.21, 0.24, 0.26] },
+          { minT: 3.15, maxT: 3.99, tols: [0.21, 0.23, 0.26, 0.27] },
+          { minT: 4.00, maxT: 4.99, tols: [0.24, 0.26, 0.28, 0.29] },
+          { minT: 5.00, maxT: 5.99, tols: [0.26, 0.28, 0.29, 0.31] },
+          { minT: 6.00, maxT: 7.99, tols: [0.29, 0.30, 0.31, 0.35] },
+          { minT: 8.00, maxT: 9.99, tols: [0.32, 0.33, 0.34, 0.40] },
+          { minT: 10.0, maxT: 12.49, tols: [0.35, 0.36, 0.37, 0.45] },
+          { minT: 12.5, maxT: 14.00, tols: [0.38, 0.39, 0.40, 0.50] }
+        ]
+      },
+      GA: {
+        std: "JIS G 3302",
+        sheetStd: "4'x8' Sheet (ASTM A568)",
+        sheetW: "W +6/-0",
+        sheetL: "L +20/-0",
+        wBins: [630, 1000, 1250, 1600, Infinity],
+        rows: [
+          { minT: 0.001, maxT: 0.249, tols: [0.04, 0.04, 0.04, null, null] },
+          { minT: 0.25, maxT: 0.39, tols: [0.05, 0.05, 0.05, 0.06, null] },
+          { minT: 0.40, maxT: 0.59, tols: [0.06, 0.06, 0.06, 0.07, 0.08] },
+          { minT: 0.60, maxT: 0.79, tols: [0.07, 0.07, 0.07, 0.07, 0.08] },
+          { minT: 0.80, maxT: 0.99, tols: [0.07, 0.07, 0.08, 0.09, 0.10] },
+          { minT: 1.00, maxT: 1.24, tols: [0.08, 0.08, 0.09, 0.10, 0.12] },
+          { minT: 1.25, maxT: 1.59, tols: [0.09, 0.10, 0.11, 0.12, 0.14] },
+          { minT: 1.60, maxT: 1.99, tols: [0.11, 0.12, 0.13, 0.14, 0.16] },
+          { minT: 2.00, maxT: 2.49, tols: [0.13, 0.14, 0.15, 0.16, 0.18] },
+          { minT: 2.50, maxT: 3.14, tols: [0.15, 0.16, 0.17, 0.18, 0.21] },
+          { minT: 3.15, maxT: 3.20, tols: [0.17, 0.18, 0.20, 0.21, null] }
+        ]
+      },
+      SPTE: {
+        std: "JIS G 3303",
+        sheetStd: "4'x8' Sheet (ASTM A480)",
+        sheetW: "W +3/-0",
+        sheetL: "L ± 5/-0",
+        isSpte: true
+      },
+      SUS: {
+        std: "JIS G 4305",
+        sheetStd: "4'x8' Sheet (ASTM A480)",
+        sheetW: "W +3.2/-0",
+        sheetL: "L +6.1/-0",
+        wBins: [Infinity],
+        rows: [
+          { minT: 0.16, maxT: 0.24, tols: [0.03] },
+          { minT: 0.25, maxT: 0.29, tols: [0.04] },
+          { minT: 0.30, maxT: 0.59, tols: [0.05] },
+          { minT: 0.60, maxT: 0.79, tols: [0.07] },
+          { minT: 0.80, maxT: 0.99, tols: [0.09] },
+          { minT: 1.00, maxT: 1.24, tols: [0.10] },
+          { minT: 1.25, maxT: 1.59, tols: [0.12] },
+          { minT: 1.60, maxT: 1.99, tols: [0.15] },
+          { minT: 2.00, maxT: 2.49, tols: [0.17] },
+          { minT: 2.50, maxT: 3.14, tols: [0.22] },
+          { minT: 3.15, maxT: 3.99, tols: [0.25] },
+          { minT: 4.00, maxT: 4.99, tols: [0.35] },
+          { minT: 5.00, maxT: 5.99, tols: [0.40] },
+          { minT: 6.00, maxT: 7.99, tols: [0.50] },
+          { minT: 8.00, maxT: 9.99, tols: [0.60] },
+          { minT: 10.00, maxT: 15.99, tols: [0.70] },
+          { minT: 16.00, maxT: 25.00, tols: [0.80] }
+        ]
+      },
+      AL: {
+        std: "JIS H4000",
+        sheetStd: "4'x8' Sheet (ASTM B209M)",
+        sheetW: "W +4/-0",
+        sheetL: "L +10/-0",
+        wBins: [450.001, 900.001, 1200.001, 1400.001, 1500.001, 1700.001, 1800.001, 2000.001],
+        rows: [
+          { minT: 0.10, maxT: 0.25, tols: [0.03, 0.04, 0.06, 0.06, null, null, null, null] },
+          { minT: 0.26, maxT: 0.45, tols: [0.04, 0.04, 0.06, 0.09, null, null, null, null] },
+          { minT: 0.46, maxT: 0.70, tols: [0.04, 0.05, 0.06, 0.09, 0.10, 0.10, 0.10, null] },
+          { minT: 0.71, maxT: 0.90, tols: [0.05, 0.05, 0.06, 0.10, 0.13, 0.13, 0.13, 0.15] },
+          { minT: 0.91, maxT: 1.10, tols: [0.06, 0.06, 0.07, 0.11, 0.14, 0.14, 0.14, 0.16] },
+          { minT: 1.11, maxT: 1.30, tols: [0.07, 0.07, 0.08, 0.12, 0.15, 0.15, 0.15, 0.17] },
+          { minT: 1.31, maxT: 1.60, tols: [0.08, 0.08, 0.09, 0.13, 0.16, 0.16, 0.16, 0.18] },
+          { minT: 1.61, maxT: 2.00, tols: [0.10, 0.10, 0.11, 0.14, 0.17, 0.17, 0.17, 0.19] },
+          { minT: 2.10, maxT: 2.40, tols: [0.12, 0.12, 0.13, 0.16, 0.19, 0.19, 0.19, 0.21] },
+          { minT: 2.41, maxT: 2.70, tols: [0.13, 0.13, 0.14, 0.18, 0.21, 0.21, 0.21, 0.23] }
+        ]
+      },
+      BRASS: {
+        std: "JIS H3100",
+        sheetStd: "4'x8' Sheet (ASTM B248M)",
+        sheetW: "W ± 1.6",
+        sheetL: "L ± 1.6",
+        wBins: [400.001, 700.001, 1000.001, 1250.001],
+        rows: [
+          { minT: 0.10, maxT: 0.15, tols: [0.02, null, null, null] },
+          { minT: 0.16, maxT: 0.25, tols: [0.02, 0.03, null, null] },
+          { minT: 0.26, maxT: 0.35, tols: [0.03, 0.04, 0.06, null] },
+          { minT: 0.36, maxT: 0.50, tols: [0.04, 0.05, 0.07, 0.08] },
+          { minT: 0.51, maxT: 0.80, tols: [0.05, 0.06, 0.08, 0.09] },
+          { minT: 0.81, maxT: 1.20, tols: [0.06, 0.07, 0.09, 0.10] },
+          { minT: 1.21, maxT: 2.00, tols: [0.08, 0.09, 0.11, 0.12] },
+          { minT: 2.01, maxT: 3.00, tols: [0.10, 0.11, 0.13, 0.14] },
+          { minT: 3.01, maxT: 5.00, tols: [0.12, 0.13, 0.15, 0.16] },
+          { minT: 5.01, maxT: 8.00, tols: [0.15, 0.16, 0.18, 0.20] },
+          { minT: 8.01, maxT: 12.00, tols: [0.18, 0.20, 0.22, 0.24] },
+          { minT: 12.001, maxT: 20.00, tols: [0.23, 0.25, 0.27, 0.29] },
+          { minT: 20.01, maxT: 30.00, tols: ["1.3%", "1.3%", "1.4%", "1.4%"] }
+        ]
+      },
+      BRONZE: {
+        std: "JIS H3100",
+        sheetStd: "4'x8' Sheet (ASTM B248M)",
+        sheetW: "W ± 1.6",
+        sheetL: "L ± 1.6",
+        wBins: [400.001, 700.001, 1000.001, 1250.001],
+        rows: [
+          { minT: 0.10, maxT: 0.15, tols: [0.02, null, null, null] },
+          { minT: 0.16, maxT: 0.25, tols: [0.02, 0.03, null, null] },
+          { minT: 0.26, maxT: 0.35, tols: [0.03, 0.04, 0.06, null] },
+          { minT: 0.36, maxT: 0.50, tols: [0.04, 0.05, 0.07, 0.08] },
+          { minT: 0.51, maxT: 0.80, tols: [0.04, 0.06, 0.08, 0.10] },
+          { minT: 0.81, maxT: 1.20, tols: [0.05, 0.08, 0.10, 0.12] },
+          { minT: 1.21, maxT: 2.00, tols: [0.06, 0.10, 0.12, 0.15] },
+          { minT: 2.01, maxT: 3.20, tols: [0.08, 0.12, 0.15, 0.18] },
+          { minT: 3.21, maxT: 5.00, tols: [0.10, 0.15, 0.18, 0.22] },
+          { minT: 5.01, maxT: 8.00, tols: [0.13, 0.18, 0.23, 0.26] },
+          { minT: 8.011, maxT: 12.00, tols: [0.18, 0.25, 0.28, 0.33] },
+          { minT: 12.01, maxT: 20.00, tols: [0.23, 0.32, 0.35, 0.40] },
+          { minT: 20.01, maxT: 125.00, tols: ["1.3%", "1.8%", "2.2%", "2.5%"] }
+        ]
+      },
+      COPPER: {
+        std: "JIS H3100",
+        sheetStd: "4'x8' Sheet (ASTM B248M)",
+        sheetW: "W ± 1.6",
+        sheetL: "L ± 1.6",
+        wBins: [Infinity],
+        rows: [
+          { minT: 0.10, maxT: 0.15, tols: [0.02] },
+          { minT: 0.16, maxT: 0.25, tols: [0.02] },
+          { minT: 0.26, maxT: 0.35, tols: [0.03] },
+          { minT: 0.36, maxT: 0.50, tols: [0.04] },
+          { minT: 0.51, maxT: 0.80, tols: [0.04] },
+          { minT: 0.81, maxT: 1.20, tols: [0.05] },
+          { minT: 1.21, maxT: 2.00, tols: [0.06] },
+          { minT: 2.01, maxT: 3.20, tols: [0.08] },
+          { minT: 3.21, maxT: 5.00, tols: [0.10] },
+          { minT: 5.01, maxT: 8.00, tols: [0.13] },
+          { minT: 8.011, maxT: 12.00, tols: [0.18] },
+          { minT: 12.01, maxT: 20.00, tols: [0.23] },
+          { minT: 20.01, maxT: 125.00, tols: ["1.3%"] }
+        ]
+      }
+    };
+
+    let currentLimits = { minT: null, maxT: null, minW: null, maxW: null, minL: null, maxL: null };
+
+    function calculate() {
+      const catKey = document.getElementById("category").value;
+      const t = parseFloat(document.getElementById("thickness").value);
+      const w = parseFloat(document.getElementById("width").value);
+      const l = parseFloat(document.getElementById("length").value);
+
+      const spec = DB[catKey];
+      document.getElementById("stdBadge").innerText = spec.std;
+      document.getElementById("sheetStdLabel").innerText = spec.sheetStd;
+      document.getElementById("sheetWVal").innerText = spec.sheetW;
+      document.getElementById("sheetLVal").innerText = spec.sheetL;
+
+      if (!isNaN(w) && w > 0) {
+        currentLimits.minW = +(w - 0.2).toFixed(3);
+        currentLimits.maxW = +(w + 0.2).toFixed(3);
+        document.getElementById("cutWRange").innerText = `${currentLimits.minW} – ${currentLimits.maxW} mm`;
+      } else {
+        currentLimits.minW = null;
+        document.getElementById("cutWRange").innerText = "Masukkan Width (W)";
+      }
+
+      if (!isNaN(l) && l > 0) {
+        currentLimits.minL = +(l - 0.2).toFixed(3);
+        currentLimits.maxL = +(l + 0.2).toFixed(3);
+        document.getElementById("cutLRange").innerText = `${currentLimits.minL} – ${currentLimits.maxL} mm`;
+      } else {
+        currentLimits.minL = null;
+        document.getElementById("cutLRange").innerText = "Masukkan Length (L)";
+      }
+
+      const card = document.getElementById("thickCard");
+      const statusText = document.getElementById("statusText");
+      const tolValEl = document.getElementById("thickTolVal");
+      const rangeTextEl = document.getElementById("thickRangeText");
+
+      if (isNaN(t) || t <= 0 || isNaN(w) || w <= 0) {
+        setOutOfSpec("Sila masukkan Thickness & Width", "—");
+        return;
+      }
+
+      if (spec.isSpte) {
+        const minVal = +(t * 0.95).toFixed(4);
+        const maxVal = +(t * 1.08).toFixed(4);
+        currentLimits.minT = minVal;
+        currentLimits.maxT = maxVal;
+        setInSpec(`Had diterima: ${minVal} – ${maxVal} mm`, "+8% / -5%");
+        checkActual();
+        return;
+      }
+
+      const row = spec.rows.find(r => t >= r.minT && t <= r.maxT);
+      if (!row) {
+        setOutOfSpec("Ketebalan (t) luar julat jadual", "Tiada Spek");
+        return;
+      }
+
+      const wIdx = spec.wBins.findIndex(limit => w < limit);
+      if (wIdx === -1) {
+        setOutOfSpec("Lebar (W) melebihi had jadual", "Tiada Spek");
+        return;
+      }
+
+      const tol = row.tols[wIdx];
+      if (tol === null || tol === undefined) {
+        setOutOfSpec("Kombinasi t & W tidak tersedia (-)", "Tiada Spek");
+        return;
+      }
+
+      if (typeof tol === "string" && tol.endsWith("%")) {
+        const pct = parseFloat(tol) / 100;
+        const delta = +(t * pct).toFixed(4);
+        const minVal = +(t - delta).toFixed(4);
+        const maxVal = +(t + delta).toFixed(4);
+        currentLimits.minT = minVal;
+        currentLimits.maxT = maxVal;
+        setInSpec(`Had diterima: ${minVal} – ${maxVal} mm (±${delta} mm)`, `±${tol}`);
+      } else {
+        const minVal = +(t - tol).toFixed(4);
+        const maxVal = +(t + tol).toFixed(4);
+        currentLimits.minT = minVal;
+        currentLimits.maxT = maxVal;
+        setInSpec(`Had diterima: ${minVal} – ${maxVal} mm`, `±${tol.toFixed(2)}`);
+      }
+
+      checkActual();
+    }
+
+    function setInSpec(rangeMsg, tolDisplay) {
+      const card = document.getElementById("thickCard");
+      const statusText = document.getElementById("statusText");
+      card.className = "bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center justify-between transition-colors";
+      statusText.className = "text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200";
+      statusText.innerText = "DALAM SPEK";
+      document.getElementById("thickRangeText").className = "text-xs text-emerald-700 mt-0.5";
+      document.getElementById("thickRangeText").innerText = rangeMsg;
+      document.getElementById("thickTolVal").className = "text-xl font-extrabold text-emerald-900";
+      document.getElementById("thickTolVal").innerText = tolDisplay;
+    }
+
+    function setOutOfSpec(rangeMsg, tolDisplay) {
+      currentLimits.minT = null;
+      currentLimits.maxT = null;
+      const card = document.getElementById("thickCard");
+      const statusText = document.getElementById("statusText");
+      card.className = "bg-rose-50 border border-rose-200 rounded-xl p-3.5 flex items-center justify-between transition-colors";
+      statusText.className = "text-[11px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200";
+      statusText.innerText = "LUAR SPEK";
+      document.getElementById("thickRangeText").className = "text-xs text-rose-700 mt-0.5";
+      document.getElementById("thickRangeText").innerText = rangeMsg;
+      document.getElementById("thickTolVal").className = "text-lg font-extrabold text-rose-800";
+      document.getElementById("thickTolVal").innerText = tolDisplay;
+      checkActual();
+    }
+
+    function checkActual() {
+      evalField("actualT", "resT", currentLimits.minT, currentLimits.maxT);
+      evalField("actualW", "resW", currentLimits.minW, currentLimits.maxW);
+      evalField("actualL", "resL", currentLimits.minL, currentLimits.maxL);
+    }
+
+    function evalField(inputId, resId, minV, maxV) {
+      const val = parseFloat(document.getElementById(inputId).value);
+      const resEl = document.getElementById(resId);
+      if (isNaN(val) || minV === null || maxV === null) {
+        resEl.innerText = "";
+        resEl.className = "mt-1 text-[11px] font-bold text-center rounded py-0.5";
+        return;
+      }
+      if (val >= minV && val <= maxV) {
+        resEl.innerText = "✓ LULUS";
+        resEl.className = "mt-1 text-[11px] font-bold text-center rounded py-0.5 bg-emerald-100 text-emerald-800";
+      } else {
+        resEl.innerText = "✕ GAGAL";
+        resEl.className = "mt-1 text-[11px] font-bold text-center rounded py-0.5 bg-rose-100 text-rose-800";
+      }
+    }
+
+    function toggleModal(show) {
+      const modal = document.getElementById("installModal");
+      if (show) modal.classList.remove("hidden");
+      else modal.classList.add("hidden");
+    }
+
+    calculate();
+  </script>
+</body>
+</html>

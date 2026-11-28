@@ -1,0 +1,19 @@
+{
+  "name": "Semakan Tolerance Material (IG-01-001)",
+  "short_name": "Tolerance IG",
+  "description": "Kalkulator semakan dimensional tolerance materialincoming Laser Ind. Sdn. Bhd. (IG-01-001 Rev S)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
